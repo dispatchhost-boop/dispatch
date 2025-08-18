@@ -7,4 +7,5 @@ function testFunction() {
 // let's create conflict here in main file
 function testFunction1() {
     console.log("This is a test function.");
+    console.log("This is another test function.");
 }
