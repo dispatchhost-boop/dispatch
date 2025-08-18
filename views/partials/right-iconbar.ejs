@@ -1,0 +1,68 @@
+ 
+ 
+ <!-- rightbar icon div -->
+  <body data-theme="light" class="font-nunito">
+
+<div id="wrapper" class="theme-cyan">
+                <div class="right_icon_bar">
+                    <ul>
+                        <li><a href="app-inbox.html"><i
+                                    class="fa fa-envelope"></i></a></li>
+                        <li><a href="#chat-ui"><i
+                                    class="fa fa-comments"></i></a></li>
+                        <li><a href="/calculator" id="calculatorLink"><i
+                                    class="fa fa-calculator"></i></a></li>
+                        <li><a href="file-dashboard.html"><i
+                                    class="fa fa-folder"></i></a></li>
+                        <li><a href="app-contact.html"><i
+                                    class="fa fa-id-card"></i></a></li>
+                        <li><a href="blog-list.html">
+                          <i class="fa-solid fa-location-arrow"></i></a></li>
+                        <li><a href="javascript:void(0);"><i
+                                    class="fa fa-plus"></i></a></li>
+                        <li><a href="javascript:void(0);"
+                                class="right_icon_btn"><i
+                                    class="fa fa-angle-right"></i></a></li>
+                    </ul>
+                </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Function to update calculator link based on tenant
+        function updateCalculatorLink() {
+            const calculatorLink = document.getElementById('calculatorLink');
+            if (calculatorLink) {
+                // Get tenant from localStorage or infer from URL
+                let selectedSlug = localStorage.getItem('selectedSlug');
+                if (!selectedSlug) {
+                    const urlSlug = window.location.pathname.split('/')[1];
+                    const validSlugs = ['ltl', 'express', 'ecom'];
+                    selectedSlug = validSlugs.includes(urlSlug) ? urlSlug : 'express';
+                    localStorage.setItem('selectedSlug', selectedSlug);
+                }
+                
+                // Update calculator link
+                calculatorLink.href = `/${selectedSlug}/calculator`;
+                console.log('Calculator link updated to:', calculatorLink.href);
+            }
+        }
+
+        // Update calculator link on page load
+        updateCalculatorLink();
+
+        // Listen for storage changes (when tenant is changed in left sidebar)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'selectedSlug') {
+                updateCalculatorLink();
+            }
+        });
+
+        // Also listen for custom event if left sidebar triggers it
+        window.addEventListener('tenantChanged', () => {
+            updateCalculatorLink();
+        });
+    });
+</script>
+
+  </body>
