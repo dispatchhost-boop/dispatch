@@ -138,7 +138,6 @@ const loginAuth = async (req, res, next) => {
         last_name,
         company_name,
         segmentType
-
         // Add this to token for additional verification
       },
         process.env.TOKEN_KEY, { expiresIn: '3h' });
@@ -146,7 +145,7 @@ const loginAuth = async (req, res, next) => {
         expires: new Date(Date.now() + 6 * 60 * 60 * 1000),
         httpOnly: true
       });
-      
+      res.clearCookie('selection');
       // Store user role in cookie for frontend role-based access control
       res.cookie("userRole", user.role, {
         expires: new Date(Date.now() + 6 * 60 * 60 * 1000),
@@ -228,6 +227,12 @@ const loginAuth = async (req, res, next) => {
     return res.status(500).json({ error: 'Internal server error' });
   }
 }
+
+const expressShipmentsLrNo = async (req, res) => {
+  const lrNo = req.params.lrNo;
+  console.log("lrNo", lrNo);
+}
+
 
 const trackShipment = async (req, res) => {
 
@@ -7824,6 +7829,7 @@ const apiCalculateExpressRate =  async (req, res) => {
             );
            
             console.log("Origin zone determined for forwarder:", originZone, forwarderId, forwarder.company_name);
+            // console.log("dhsdjsdhjs",sddgshdg)
              
             if (originZone) {
               forwarderSuccess = true; // Mark that at least one forwarder succeeded
@@ -8237,7 +8243,8 @@ const apiCalculateEcomRate = async (req, res) => {
               );
               
               console.log("Origin zone determined for forwarder:", originZone, forwarderId, forwarder.company_name);
-              
+              console.log("origin zone in the forwarder",originZone)
+              // console.log("djghs",djghs)
               
               if (originZone) {
                 forwarderSuccess = true; // Mark that at least one forwarder succeeded
@@ -13797,6 +13804,7 @@ const expressCreateOrder = async (req, res) => {
 
     // Get ExpressBees token
     const token = await fetchExpressBeesToken();
+    console.log()
 
     // Make API request to ExpressBees
     const response = await axios.post('https://shipment.xpressbees.com/api/shipments2', payload, {
@@ -30308,6 +30316,7 @@ module.exports = {
   loginPage,
   loginAuth,
   trackShipment,
+  expressShipmentsLrNo,
   getShippingLabel,
   shippingLabelDelhiveryLtl,
   printBulkLabels,

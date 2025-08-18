@@ -57,6 +57,7 @@ route.get('/express/create-bulk-order', auth, userController.expressCreateBulkOr
 
 
 // Order Tracking
+route.get('/api/express/shipments/tracking/:lrNo', auth, userController.expressShipmentsLrNo)
 route.get('/api/track-shipment', auth, accessControlMiddleware, userController.trackShipment)
 route.get('/order_details/:orderNumber', auth, userController.orderDetailsOrderNumber)
 route.get('/order-details/:order_id', auth, userController.orderDetailsOrderId)
@@ -618,6 +619,7 @@ route.get('/ecom/calculator', async (req, res) => {
   let walletBalance = 0;
   const wallet = await mySqlQury(`SELECT total_amount FROM tbl_wallet WHERE user_id = ?`, [clientid]);
   walletBalance = (wallet.length > 0) ? wallet[0].total_amount : 0;
+  console.log("walletBalance",walletBalance)
 
   res.render('pages/ecom/calculator', {
     bodyClass: 'profile-page',
